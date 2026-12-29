@@ -1,29 +1,8 @@
 import { create } from 'zustand';
-import { api } from '@/utils';
+import { productService } from '@/services/productService';
 import toast from 'react-hot-toast';
 
-const initialState = {
-  name: '',
-  description: '',
-  image: null,
-  category: 'tote',
-  price: '',
-  stock: 6,
-  threshold: 10,
-  isActive: true,
-  isFeatured: false,
-};
-
-export const defaultFilters = {
-  search: '',
-  category: '',
-  isActive: '',
-  isFeatured: '',
-  inStock: '',
-  sort: 'newest',
-  page: 1,
-  limit: 10,
-};
+import { initialProductState, defaultFilters } from '@/features/products/constants/defaults';
 
 const useProductStore = create((set, get) => ({
   products: [],
@@ -35,7 +14,7 @@ const useProductStore = create((set, get) => ({
   isDeleting: false,
   isEditing: false,
   mode: 'create',
-  ...initialState,
+  ...initialProductState,
   ...defaultFilters,
   filters: defaultFilters,
   setFilter: (field, value) => {
@@ -64,7 +43,7 @@ const useProductStore = create((set, get) => ({
       : get().update(field, value);
   },
 
-  reset: () => set(initialState),
+  reset: () => set(initialProductState),
 
   startEdit: () => {
     set({ editDraft: { ...get().singleProduct } });
@@ -84,16 +63,6 @@ const useProductStore = create((set, get) => ({
     set({ isEditing: false });
   },
 
-  debounce: (fn, delay = 500) => {
-    let timeout;
-    const debounced = (...args) => {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => fn(...args), delay);
-    };
-    debounced.cancel = () => clearTimeout(timeout);
-    return debounced;
-  },
-
   fetchProducts: async () => {
     set({ isProductLoading: true });
     try {
@@ -101,7 +70,7 @@ const useProductStore = create((set, get) => ({
       const params = Object.fromEntries(
         Object.entries(filters).filter(([, v]) => v !== ''),
       );
-      const res = await api.get('/product', { params });
+      const res = await productService.list(params);
       const { products, currentPage, numberOfPages, totalProducts } = res.data;
 
       set({
@@ -118,7 +87,7 @@ const useProductStore = create((set, get) => ({
   addProduct: async (data) => {
     set({ isSubmitting: true });
     try {
-      const res = await api.post('/product', data);
+      const res = await productService.create(data);
       toast.success('Published Successfully');
       return res.data;
     } catch (error) {
@@ -131,7 +100,7 @@ const useProductStore = create((set, get) => ({
   deleteProduct: async (id) => {
     set({ isDeleting: true });
     try {
-      await api.delete(`/product/${id}`);
+      await productService.remove(id);
       set((state) => ({
         products: state.products.filter((p) => p._id !== id),
       }));
@@ -146,7 +115,7 @@ const useProductStore = create((set, get) => ({
   getSingleProduct: async (id) => {
     set({ isProductLoading: true });
     try {
-      const product = await api.get(`/product/${id}`, id);
+      const product = await productService.get(id);
       set({ singleProduct: product.data.product });
     } catch (error) {
       toast.error(error.response?.data?.message || 'Product not exist');
@@ -160,7 +129,7 @@ const useProductStore = create((set, get) => ({
     if (isSubmitting || !singleProduct || !editDraft) return { ok: false };
     set({ isSubmitting: true });
     try {
-      const res = await api.post(`/product/${editDraft._id}`, editDraft);
+      const res = await productService.update(editDraft._id, editDraft);
       console.log(res);
 
       set({

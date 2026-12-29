@@ -1,16 +1,8 @@
 import { create } from 'zustand';
-import { api } from '@/utils';
+import { orderService } from '@/services/orderService';
 import toast from 'react-hot-toast';
-const initialOrder = {
-  status: '',
-  notes: '',
-  customer: {
-    name: '',
-    email: '',
-    phone: '',
-    address: { line1: '', city: '', country: 'Pakistan' },
-  },
-};
+import { initialOrder } from '@/features/orders/constants/defaults';
+
 const useOrderStore = create((set, get) => ({
   isLoading: false,
   updatingId: null,
@@ -107,7 +99,7 @@ const useOrderStore = create((set, get) => ({
     if (Object.keys(newOrder).length === 0) return;
     set({ isLoading: true, updatingId: id });
     try {
-      const res = await api.patch(`/order/${id}`, newOrder);
+      const res = await orderService.update(id, newOrder);
       const updated = res.data.order;
       set((state) => ({
         singleOrder: updated,
@@ -130,7 +122,7 @@ const useOrderStore = create((set, get) => ({
 
     set({ updatingId: id });
     try {
-      const res = await api.patch(`/order/${id}`, payload);
+      const res = await orderService.update(id, payload);
       const updated = res.data.order;
       toast.success('Order updated!!!');
       set((state) => ({
@@ -146,10 +138,10 @@ const useOrderStore = create((set, get) => ({
     }
   },
 
-  fetchOrders: async () => {
+  fetchOrders: async (page = 1) => {
     set({ isLoading: true });
     try {
-      const res = await api.get('/order');
+      const res = await orderService.list(page);
       const { orders, numberOfPages, pageNumber, totalOrders } = res.data;
       set({ orders, pagination: { pageNumber, numberOfPages, totalOrders } });
     } catch (error) {
@@ -162,7 +154,7 @@ const useOrderStore = create((set, get) => ({
   fetchSingleOrder: async (id) => {
     set({ isLoading: true });
     try {
-      const order = await api.get(`/order/${id}`);
+      const order = await orderService.get(id);
       set({ singleOrder: order.data.order });
       get().resetDraft();
     } catch (error) {
@@ -174,7 +166,7 @@ const useOrderStore = create((set, get) => ({
   deleteOrder: async (id) => {
     set({ isLoading: true });
     try {
-      await api.delete(`/order/${id}`);
+      await orderService.remove(id);
       set({ singleOrder: null, draft: initialOrder });
       set((state) => ({
         orders: state.orders.filter((o) => o._id !== id),

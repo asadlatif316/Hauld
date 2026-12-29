@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { api } from '@/utils';
+import { authService } from '@/services/authService';
 import toast from 'react-hot-toast';
 
 const useAuthStore = create((set) => ({
@@ -9,9 +9,9 @@ const useAuthStore = create((set) => ({
 
   checkAuth: async () => {
     try {
-      const res = await api.get('/auth/user/me');
+      const res = await authService.me();
       set({ user: res.data });
-    } catch (error) {
+    } catch {
       set({ user: null });
     } finally {
       set({ isCheckingAuth: false });
@@ -21,7 +21,7 @@ const useAuthStore = create((set) => ({
   login: async (data) => {
     set({ isLoggingIn: true });
     try {
-      const res = await api.post('/auth/login', data);
+      const res = await authService.login(data);
       set({ user: res.data });
     } catch (error) {
       console.log(error);
@@ -32,7 +32,7 @@ const useAuthStore = create((set) => ({
 
   logout: async () => {
     try {
-      await api.post('/auth/logout');
+      await authService.logout();
       set({ user: null });
       toast.success('Logged out');
     } catch (error) {

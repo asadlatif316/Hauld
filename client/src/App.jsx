@@ -1,9 +1,8 @@
-import { RouterProvider, createBrowserRouter } from 'react-router-dom';
-import { routes } from './routes';
+import { RouterProvider } from 'react-router-dom';
+import { router } from './routes';
 import { ToastWrapper } from './components';
 import { useAuthStore } from './store';
 import { useEffect } from 'react';
-const router = createBrowserRouter([...routes]);
 
 function App() {
   const { checkAuth } = useAuthStore();
