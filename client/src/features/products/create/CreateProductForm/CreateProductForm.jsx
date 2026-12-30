@@ -1,3 +1,4 @@
+import { Section } from '@/components';
 import { useProductStore } from '@/store';
 import FormHeader from '@/features/products/shared/form/ProductFormHeader/ProductFormHeader';
 import { useNavigate } from 'react-router-dom';
@@ -47,17 +48,17 @@ const CreateProductForm = () => {
             <CategorySection />
             <PriceStockSection />
             <VisibilitySection />
-            <div className='lg:hidden flex flex-col gap-4'>
+            <Section className='lg:hidden'>
               <ProductPreview />
               <ReadyToPublish />
-            </div>
+            </Section>
             <FormActions />
           </form>
         </div>
-        <div className='hidden lg:flex flex-col gap-4 w-2/5'>
+        <Section className='hidden lg:flex w-2/5'>
           <ProductPreview />
           <ReadyToPublish />
-        </div>
+        </Section>
       </div>
     </div>
   );

@@ -2,7 +2,7 @@ import { EditProductForm, ProductFormHeader, ProductPreview, ReadyToPublish } fr
 import { useParams } from 'react-router-dom';
 import { useProductStore } from '@/store';
 import { useEffect } from 'react';
-import { PageContainer } from '@/components';
+import { PageContainer, Section } from '@/components';
 const EditProductPage = () => {
   const { id } = useParams();
   const getSingleProduct = useProductStore((s) => s.getSingleProduct);
@@ -26,15 +26,15 @@ const EditProductPage = () => {
       <div className='grid grid-cols-1 lg:grid-cols-3 gap-4'>
         <div className='col-span-2'>
           <EditProductForm />
-          <div className='lg:hidden flex flex-col gap-4'>
+          <Section className='lg:hidden'>
             <ProductPreview />
             <ReadyToPublish />
-          </div>
+          </Section>
         </div>
-        <div className='hidden lg:flex flex-col gap-4h-full w-full'>
+        <Section className='hidden lg:flex w-full'>
           <ProductPreview />
           <ReadyToPublish />
-        </div>
+        </Section>
       </div>
     </PageContainer>
   );
