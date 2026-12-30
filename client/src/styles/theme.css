@@ -1,80 +1,140 @@
 :root {
-  --background: oklch(0.97 0 0);
-  --foreground: oklch(0.145 0 0);
+  /* Base */
+  --background: oklch(0.9676 0.0057 84.57);
+  --foreground: oklch(0.2698 0.0117 84.58);
+
+  /* Surfaces */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.145 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.94 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.94 0 0);
-  --muted-foreground: oklch(0.53 0 0);
-  --accent: oklch(0.94 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.145 0 0);
-  --chart-1: oklch(0.145 0 0);
-  --chart-2: oklch(0.32 0 0);
-  --chart-3: oklch(0.48 0 0);
-  --chart-4: oklch(0.64 0 0);
-  --chart-5: oklch(0.8 0 0);
-  --status-pending: oklch(0.769 0.188 70.08);
-  --status-processing: oklch(0.623 0.214 259.815);
-  --status-shipped: oklch(0.606 0.25 292.717);
-  --status-delivered: oklch(0.696 0.17 162.48);
-  --status-cancelled: oklch(0.637 0.237 25.331);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+
+  /* Brand */
+  --brand: oklch(0.6613 0.0802 76.04);
+  --brand-foreground: oklch(0.2698 0.0117 84.58);
+
+  /* Primary */
+  --primary: oklch(0.2698 0.0117 84.58);
+  --primary-foreground: oklch(1 0 0);
+
+  /* Secondary */
+  --secondary: oklch(0.9233 0.0132 82.4);
+  --secondary-foreground: var(--foreground);
+
+  /* Muted */
+  --muted: oklch(0.9233 0.0132 82.4);
+  --muted-foreground: oklch(0.5183 0.0229 77.15);
+
+  /* Accent */
+  --accent: oklch(0.9307 0.0234 82.12);
+  --accent-foreground: oklch(0.4573 0.0644 71);
+
+  /* Semantic */
+  --destructive: oklch(0.5003 0.1821 29.51);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.4479 0.1083 151.33);
+  --warning: oklch(0.4858 0.1024 67.14);
+  --info: oklch(0.4882 0.2172 264.38);
+
+  /* Borders and focus */
+  --border: oklch(0.899 0.0133 82.4);
+  --input: var(--border);
+  --ring: oklch(0.5773 0.0762 75.08);
+
+  /* Charts */
+  --chart-1: oklch(0.2698 0.0117 84.58);
+  --chart-2: oklch(0.4781 0.0412 74.91);
+  --chart-3: oklch(0.6613 0.0802 76.04);
+  --chart-4: oklch(0.6818 0.0293 78.09);
+  --chart-5: oklch(0.8008 0.03 77.5);
+
+  /* Order statuses */
+  --status-pending: var(--warning);
+  --status-processing: var(--info);
+  --status-shipped: oklch(0.4546 0.1242 305.07);
+  --status-delivered: var(--success);
+  --status-cancelled: var(--destructive);
+
+  /* Sidebar */
+  --sidebar: oklch(0.2698 0.0117 84.58);
+  --sidebar-foreground: oklch(0.9503 0.0103 81.79);
+  --sidebar-primary: oklch(0.8135 0.0621 78.98);
+  --sidebar-primary-foreground: oklch(0.2698 0.0117 84.58);
+  --sidebar-accent: oklch(0.3248 0.0162 75.05);
+  --sidebar-accent-foreground: var(--sidebar-foreground);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--sidebar-primary);
+
+  /* Radius */
   --radius: 0.375rem;
-  --sidebar: oklch(0.145 0 0);
-  --sidebar-foreground: oklch(0.97 0 0);
-  --sidebar-primary: oklch(0.985 0 0);
-  --sidebar-primary-foreground: oklch(0.145 0 0);
-  --sidebar-accent: oklch(0.25 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.25 0 0);
-  --sidebar-ring: oklch(0.556 0 0);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.97 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.97 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.97 0 0);
-  --primary: oklch(0.97 0 0);
-  --primary-foreground: oklch(0.145 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.97 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.97 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.97 0 0);
-  --chart-2: oklch(0.82 0 0);
-  --chart-3: oklch(0.67 0 0);
-  --chart-4: oklch(0.52 0 0);
-  --chart-5: oklch(0.37 0 0);
-  --status-pending: oklch(0.828 0.189 84.429);
-  --status-processing: oklch(0.707 0.165 254.624);
-  --status-shipped: oklch(0.702 0.183 293.541);
-  --status-delivered: oklch(0.765 0.177 163.223);
-  --status-cancelled: oklch(0.704 0.191 22.216);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.97 0 0);
-  --sidebar-primary: oklch(0.97 0 0);
-  --sidebar-primary-foreground: oklch(0.205 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.97 0 0);
+  /* Base */
+  --background: oklch(0.2094 0.0042 84.59);
+  --foreground: oklch(0.9503 0.0103 81.79);
+
+  /* Surfaces */
+  --card: oklch(0.253 0.0063 78.21);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+
+  /* Brand */
+  --brand: oklch(0.8135 0.0621 78.98);
+  --brand-foreground: oklch(0.2698 0.0117 84.58);
+
+  /* Primary */
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+
+  /* Secondary */
+  --secondary: oklch(0.2986 0.0098 80.65);
+  --secondary-foreground: var(--foreground);
+
+  /* Muted */
+  --muted: oklch(0.2986 0.0098 80.65);
+  --muted-foreground: oklch(0.7413 0.0193 78.21);
+
+  /* Accent */
+  --accent: oklch(0.3248 0.0162 75.05);
+  --accent-foreground: var(--brand);
+
+  /* Semantic */
+  --destructive: oklch(0.8077 0.1035 19.57);
+  --destructive-foreground: oklch(0.2094 0.0042 84.59);
+  --success: oklch(0.8712 0.1363 154.45);
+  --warning: oklch(0.879 0.1534 91.61);
+  --info: oklch(0.8091 0.0956 251.81);
+
+  /* Borders and focus */
+  --border: oklch(0.3517 0.0173 78.05);
+  --input: var(--border);
+  --ring: var(--brand);
+
+  /* Charts */
+  --chart-1: oklch(0.9503 0.0103 81.79);
+  --chart-2: oklch(0.8135 0.0621 78.98);
+  --chart-3: oklch(0.7183 0.0788 77.11);
+  --chart-4: oklch(0.5974 0.0706 69.53);
+  --chart-5: oklch(0.4926 0.0463 71.3);
+
+  /* Order statuses */
+  --status-pending: var(--warning);
+  --status-processing: var(--info);
+  --status-shipped: oklch(0.8201 0.0946 304.77);
+  --status-delivered: var(--success);
+  --status-cancelled: var(--destructive);
+
+  /* Sidebar */
+  --sidebar: oklch(0.1871 0.0043 84.59);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-foreground);
+  --sidebar-accent: oklch(0.2824 0.01 80.64);
+  --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-ring: var(--brand);
 }
 
 @theme inline {
@@ -123,6 +183,13 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
 }
 @font-face {
   font-family: 'Satoshi';
