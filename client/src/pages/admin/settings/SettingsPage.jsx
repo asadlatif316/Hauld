@@ -1,8 +1,10 @@
+import { PageContainer } from "@/components"
+
 const SettingsPage = () => {
   return (
-    <div>
+    <PageContainer>
       Settings
-    </div>
+    </PageContainer>
   )
 }
 

@@ -1,4 +1,4 @@
-import { Pagination } from '@/components';
+import { PageContainer, Pagination } from '@/components';
 import { OrdersView } from '@/features/orders';
 import { useOrderStore } from '@/store';
 import { useEffect } from 'react';
@@ -9,14 +9,14 @@ const OrdersPage = () => {
     fetchOrders();
   }, [fetchOrders]);
   return (
-    <div>
+    <PageContainer size='full'>
       <OrdersView />
       <Pagination
         currentPage={pagination.pageNumber}
         numberOfPages={pagination.numberOfPages}
         onPageChange={fetchOrders}
       />
-    </div>
+    </PageContainer>
   );
 };
 

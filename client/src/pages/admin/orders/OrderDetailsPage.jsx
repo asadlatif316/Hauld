@@ -1,3 +1,4 @@
+import { PageContainer } from '@/components';
 import {
   OrderCustomerCard,
   OrderDangerZone,
@@ -23,7 +24,7 @@ const OrderDetailsPage = () => {
   console.log(order);
 
   return (
-    <div className='flex flex-col gap-4 p-6'>
+    <PageContainer>
       <OrderDetailHeader
         id={order._id}
         status={order.status}
@@ -59,7 +60,7 @@ const OrderDetailsPage = () => {
           <OrderDangerZone status={order.status} id={order._id} />
         </div>
       </div>
-    </div>
+    </PageContainer>
   );
 };
 

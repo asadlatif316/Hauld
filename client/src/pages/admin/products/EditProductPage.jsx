@@ -2,6 +2,7 @@ import { EditProductForm, ProductFormHeader, ProductPreview, ReadyToPublish } fr
 import { useParams } from 'react-router-dom';
 import { useProductStore } from '@/store';
 import { useEffect } from 'react';
+import { PageContainer } from '@/components';
 const EditProductPage = () => {
   const { id } = useParams();
   const getSingleProduct = useProductStore((s) => s.getSingleProduct);
@@ -20,7 +21,7 @@ const EditProductPage = () => {
   }, [id, getSingleProduct, handleCancelEdit, setIsEditing, setMode]);
   if (isProductLoading || !singleProduct) return <p>loading</p>;
   return (
-    <div className='flex flex-col gap-4 items-center p-6 min-h-screen'>
+    <PageContainer>
       <ProductFormHeader text='Edit Product' mode='edit' />
       <div className='grid grid-cols-1 lg:grid-cols-3 gap-4'>
         <div className='col-span-2'>
@@ -35,7 +36,7 @@ const EditProductPage = () => {
           <ReadyToPublish />
         </div>
       </div>
-    </div>
+    </PageContainer>
   );
 };
 

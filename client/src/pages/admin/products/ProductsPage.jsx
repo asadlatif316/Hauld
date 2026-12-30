@@ -1,4 +1,4 @@
-import { Pagination } from '@/components';
+import { Pagination, PageContainer } from '@/components';
 import { ProductToolbar, ProductTable } from '@/features/products';
 import { useProductStore } from '@/store';
 import { useEffect } from 'react';
@@ -19,9 +19,9 @@ useEffect(() => {
 }, [resetFilters]);
 
   return (
-    <div>
+    <PageContainer size='full'>
       <ProductToolbar />
-      <div className='p-6 grid space-y-4'>
+      <div className='grid space-y-4'>
         <h3 className='text-xl mb-4 text-muted-foreground capitalize'>{pagination.totalProducts} product{ pagination.totalProducts > 1 && 's'} found</h3>
         <ProductTable />
         <Pagination
@@ -30,7 +30,7 @@ useEffect(() => {
           onPageChange={(page) => setFilter('page', page)}
         />
       </div>
-    </div>
+    </PageContainer>
   );
 };
 

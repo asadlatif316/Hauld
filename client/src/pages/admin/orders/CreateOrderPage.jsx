@@ -1,3 +1,4 @@
+import { PageContainer } from '@/components';
 import {
   CustomerDetails,
   OrderItems,
@@ -7,14 +8,14 @@ import {
 
 const CreateOrderPage = () => {
   return (
-    <div className='flex flex-col md:flex-row gap-4'>
+    <PageContainer>
       <div className='md:w-3/4 flex flex-col gap-4'>
         <CustomerDetails />
         <OrderItems />
         <ShippingNotes />
       </div>
       <OrderReviewCard />
-    </div>
+    </PageContainer>
   );
 };
 

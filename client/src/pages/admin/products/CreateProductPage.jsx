@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { CreateProductForm } from '@/features/products';
 import { useProductStore } from '@/store';
+import { PageContainer } from '@/components';
 
 const CreateProductPage = () => {
   const setMode = useProductStore((s) => s.setMode);
@@ -11,9 +12,9 @@ const CreateProductPage = () => {
   }, [setMode, reset]);
 
   return (
-    <div>
+    <PageContainer>
       <CreateProductForm />
-    </div>
+    </PageContainer>
   );
 };
 

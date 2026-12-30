@@ -1,8 +1,10 @@
+import { PageContainer } from "@/components"
+
 const MessagesPage = () => {
   return (
-    <div>
+    <PageContainer>
       Messages
-    </div>
+    </PageContainer>
   )
 }
 
