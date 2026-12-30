@@ -1,9 +1,5 @@
-export { default as Dashboard} from './Dashboard' 
-export { default as ProductList} from './product/page' 
-export { default as OrderList} from './orders/page' 
-export { default as OrderDetailsPage} from './orders/orderDetailPage' 
-export { default as Messages} from './messages/page' 
-export { default as Settings} from './settings/page' 
-export { default as ProductCreatePage} from './product//productCreatePage' 
-export { default as EditProductPage} from './product/editProductPage' 
-export { default as NewOrderPage} from './orders/createOrderPage' 
+export * from './dashboard';
+export * from './products';
+export * from './orders';
+export * from './messages';
+export * from './settings';
