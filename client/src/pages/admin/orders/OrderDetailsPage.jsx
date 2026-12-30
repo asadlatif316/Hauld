@@ -1,4 +1,4 @@
-import { PageContainer } from '@/components';
+import { PageContainer, Section } from '@/components';
 import {
   OrderCustomerCard,
   OrderDangerZone,
@@ -37,7 +37,7 @@ const OrderDetailsPage = () => {
       </div>
 
       <div className='flex flex-col gap-4 md:flex-row md:items-start'>
-        <div className='flex flex-col gap-4 min-w-0 md:w-9/12'>
+        <Section className='md:w-9/12'>
           <OrderItemsCard
             items={order.items}
             shipping={order.shipping}
@@ -47,9 +47,9 @@ const OrderDetailsPage = () => {
           <div className='hidden md:block'>
             <OrderNotesCard notes={order.notes} id={order._id} />
           </div>
-        </div>
+        </Section>
 
-        <div className='flex flex-col gap-4 min-w-0 md:flex-1'>
+        <Section className='md:flex-1'>
           <OrderCustomerCard customer={order.customer} id={order._id} />
           <div className='hidden md:block'>
             <OrderProgress status={order.status} date={order.createdAt} />
@@ -58,7 +58,7 @@ const OrderDetailsPage = () => {
             <OrderNotesCard notes={order.notes} id={order._id} />
           </div>
           <OrderDangerZone status={order.status} id={order._id} />
-        </div>
+        </Section>
       </div>
     </PageContainer>
   );

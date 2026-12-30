@@ -1,4 +1,4 @@
-import { PageContainer } from '@/components';
+import { PageContainer, Section } from '@/components';
 import {
   CustomerDetails,
   OrderItems,
@@ -9,11 +9,11 @@ import {
 const CreateOrderPage = () => {
   return (
     <PageContainer>
-      <div className='md:w-3/4 flex flex-col gap-4'>
+      <Section className='md:w-3/4'>
         <CustomerDetails />
         <OrderItems />
         <ShippingNotes />
-      </div>
+      </Section>
       <OrderReviewCard />
     </PageContainer>
   );
