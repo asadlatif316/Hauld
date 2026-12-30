@@ -28,7 +28,7 @@ const ConfirmDialog = ({
         className='w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-xl'
         onClick={(e) => e.stopPropagation()}
       >
-        <div className='mb-4 flex size-12 items-center justify-center rounded-full bg-red-500/10 text-red-400'>
+        <div className='mb-4 flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive'>
           <svg
             viewBox='0 0 24 24'
             className='size-6'
