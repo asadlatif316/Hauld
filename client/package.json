@@ -4,7 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "setup:fonts": "node scripts/setup-fonts.mjs",
+    "predev": "npm run setup:fonts",
     "dev": "vite",
+    "prebuild": "npm run setup:fonts",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
