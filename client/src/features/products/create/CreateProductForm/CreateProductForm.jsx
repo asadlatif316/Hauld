@@ -34,7 +34,7 @@ const CreateProductForm = () => {
     }
   };
   return (
-    <div className='p-6 flex flex-col gap-4'>
+    <div className='flex flex-col gap-4'>
       <FormHeader text='New Product' />
       <div className='flex gap-4'>
         <div className='w-full flex flex-col gap-4'>
